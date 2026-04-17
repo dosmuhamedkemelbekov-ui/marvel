@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marvel Quiz | Студенттік зияткерлік ойын</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --marvel-red: #e23636;
+            --marvel-blue: #0052cc;
+            --marvel-gold: #f0a500;
+            --bg-dark: #0a0e14;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-white: #ffffff;
+            --text-gray: #cccccc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        /* Background Animation */
+        .bg-glow {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at 50% 50%, #1a237e 0%, #0a0e14 70%);
+            z-index: -2;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(10, 14, 20, 0.6), rgba(10, 14, 20, 0.9)), 
+                        url('https://images.unsplash.com/photo-1535615615570-3b839f4359be?auto=format&fit=crop&q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+            border-bottom: 4px solid var(--marvel-red);
+        }
+
+        .hero-content h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: clamp(4rem, 12vw, 8rem);
+            line-height: 0.9;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(226, 54, 54, 0.8);
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+            color: var(--marvel-gold);
+        }
+
+        .hero-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-info div {
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: 0.3s;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--marvel-red);
+            color: white;
+            box-shadow: 0 5px 15px rgba(226, 54, 54, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 10px 25px rgba(226, 54, 54, 0.6);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: white;
+            letter-spacing: 2px;
+        }
+
+        .section-title span {
+            color: var(--marvel-red);
+        }
+
+        /* Grid Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: 0.4s;
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--marvel-gold);
+            transform: translateY(-10px);
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: var(--marvel-red);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .card p {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* Topic Section Styles */
+        .topic-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+        .topic-list li {
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Conditions Section */
+        .conditions-box {
+            background: linear-gradient(135deg, rgba(226, 54, 54, 0.1), rgba(0, 82, 204, 0.1));
+            padding: 50px;
+            border-radius: 20px;
+            border: 1px dashed var(--marvel-gold);
+        }
+
+        .condition-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .condition-item i {
+            color: var(--marvel-gold);
+        }
+
+        /* Prizes & Extra Info */
+        .prizes {
+            text-align: center;
+            background: linear-gradient(45deg, #000000, #1a1a1a);
+            padding: 60px;
+            border-radius: 20px;
+            margin-top: 40px;
+            box-shadow: 0 0 30px rgba(240, 165, 0, 0.2);
+        }
+
+        .extra-info {
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 30px;
+            border-left: 5px solid var(--marvel-red);
+        }
+
+        /* Contacts */
+        .contact-section {
+            text-align: center;
+            background: var(--marvel-blue);
+            padding: 80px 20px;
+            border-radius: 20px;
+            margin-bottom: 100px;
+        }
+
+        .whatsapp-link {
+            background: #25D366;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 4rem; }
+            .hero-info { flex-direction: column; gap: 10px; }
+            .section-title { font-size: 2.5rem; }
+            .conditions-box { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <!-- Hero Screen -->
+    <header class="hero">
+        <div class="hero-content container">
+            <p>Avengers Assemble!</p>
+            <h1>MARVEL QUIZ</h1>
+            <p style="color: white; letter-spacing: 2px;">Зияткерлік командалық ойын</p>
+            
+            <div class="hero-info">
+                <div><i class="fa-solid fa-calendar-days"></i> 28.04.2026</div>
+                <div><i class="fa-solid fa-clock"></i> 16:00</div>
+                <div><i class="fa-solid fa-bolt"></i> Marvel Әлемі</div>
+            </div>
+
+            <div class="btn-group">
+                <a href="#contacts" class="btn btn-primary">Қатысу</a>
+                <a href="tel:+77479474762" class="btn btn-secondary"><i class="fa-solid fa-phone"></i> Байланысу</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- О мероприятии -->
+    <section id="about" class="container">
+        <h2 class="section-title">Іс-шара <span>туралы</span></h2>
+        <div class="card">
+            <p style="font-size: 1.3rem; color: white;">
+                Бұл – тек мықтыларға арналған командалық квиз! <br>
+                Қатысушылар Marvel әлемі бойынша өз білімдерін сынайды. Ойын өте қызықты, тартысты және драйвқа толы форматта өтеді. Өзіңді нағыз суперқаһарман сезінуге дайын бол!
+            </p>
+        </div>
+    </section>
+
+    <!-- Ойын форматы -->
+    <section id="format" style="background: rgba(0,0,0,0.3);">
+        <div class="container">
+            <h2 class="section-title">Ойын <span>форматы</span></h2>
+            <div class="grid">
+                <div class="card">
+                    <i class="fa-solid fa-users"></i>
+                    <h3>Команда</h3>
+                    <p>Әр командада 4 адам. Өз командаңызға ерекше атау беруді ұмытпаңыз!</p>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-clipboard-question"></i>
+                    <h3>30 Сұрақ</h3>
+                    <p>Логикалық, бейне және аудио сұрақтардан тұратын 30 тапсырма.</p>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-hourglass-half"></i>
+                    <h3>Уақыты</h3>
+                    <p>Ойын ұзақтығы 1 сағаттан 1.5 сағатқа дейін созылады.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Тақырыптар -->
+    <section class="container">
+        <h2 class="section-title">Ойын <span>Тақырыптары</span></h2>
+        <div class="grid">
+            <div class="card" style="border-bottom: 4px solid var(--marvel-red);">
+                <i class="fa-solid fa-film"></i>
+                <h3>Фильмдер</h3>
+                <p>MCU-дың барлық фазалары мен ең танымал кинотуындылары.</p>
+            </div>
+            <div class="card" style="border-bottom: 4px solid var(--marvel-blue);">
+                <i class="fa-solid fa-mask"></i>
+                <h3>Кейіпкерлер</h3>
+                <p>Суперқаһармандар, зұлымдар және олардың құпиялары.</p>
+            </div>
+            <div class="card" style="border-bottom: 4px solid var(--marvel-gold);">
+                <i class="fa-solid fa-lightbulb"></i>
+                <h3>Қызықты фактілер</h3>
+                <p>Кадр сыртындағы оқиғалар мен комикс деректері.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Қатысу шарттары -->
+    <section class="container">
+        <h2 class="section-title">Қатысу <span>шарттары</span></h2>
+        <div class="conditions-box">
+            <div class="condition-item">
+                <i class="fa-solid fa-check-double"></i>
+                <span>Тек командамен қатысу (4 адам)</span>
+            </div>
+            <div class="condition-item">
+                <i class="fa-solid fa-id-card"></i>
+                <span>Команда атауы болуы міндетті</span>
+            </div>
+            <div class="condition-item">
+                <i class="fa-solid fa-stopwatch"></i>
+                <span>Ойын басталуынан 15 минут бұрын келу</span>
+            </div>
+            <div class="condition-item">
+                <i class="fa-solid fa-fire"></i>
+                <span>Жоғары белсенділік пен жеңіске деген құштарлық</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Қосымша ақпарат & Приздар -->
+    <section class="container">
+        <div class="prizes">
+            <i class="fa-solid fa-trophy" style="font-size: 4rem; color: var(--marvel-gold); margin-bottom: 20px;"></i>
+            <h2>ЖЕҢІМПАЗДАРДЫ НЕ КҮТЕДІ?</h2>
+            <p style="font-size: 1.4rem; margin-top: 15px;">Үздік командаларды арнайы сыйлықтар мен ұмытылмас эмоциялар күтеді!</p>
+        </div>
+
+        <div class="extra-info">
+            <h3 style="margin-bottom: 15px; color: var(--marvel-red);">Қосымша ақпарат:</h3>
+            <ul style="list-style: none; color: var(--text-gray);">
+                <li>• Тіркелу алдын ала жүргізіледі</li>
+                <li>• Орын саны шектеулі, үлгеріп қалыңыз!</li>
+                <li>• Қатысушылар уақытынан кешікпей келуі керек</li>
+                <li>• Сұрақтар бойынша ұйымдастырушыларға хабарласуға болады</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Байланыс -->
+    <section class="container" id="contacts">
+        <div class="contact-section">
+            <h2 style="font-family: 'Bebas Neue'; font-size: 3rem; margin-bottom: 10px;">Қатысу үшін хабарлас!</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Тіркелу және сұрақтар бойынша:</p>
+            <a href="tel:+77479474762" style="font-size: 2rem; color: white; text-decoration: none; font-weight: 900;">+7 747 947 4762</a>
+            <br><br>
+            <a href="https://wa.me/77479474762" class="whatsapp-link">
+                <i class="fa-brands fa-whatsapp"></i> WhatsApp-қа жазу
+            </a>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px; color: var(--text-gray); border-top: 1px solid rgba(255,255,255,0.1);">
+        <p>&copy; 2026 Marvel Quiz. Командалық рух пен білімнің мекені.</p>
+    </footer>
+
+</body>
+</html>
